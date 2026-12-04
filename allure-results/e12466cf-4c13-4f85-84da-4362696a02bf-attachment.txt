@@ -1,0 +1,15 @@
+{ lastName: 'Smith', email: 'john.smith@company.com' }
+{ lastName: 'Johnson', email: 'sarah.j@company.com' }
+{ lastName: 'Williams', email: 'm.williams@company.com' }
+{ lastName: 'Brown', email: 'emily.brown@company.com' }
+{ lastName: 'Jones', email: 'd.jones@company.com' }
+LastName: Smith
+email john.smith@company.com
+LastName: Johnson
+email sarah.j@company.com
+LastName: Williams
+email m.williams@company.com
+LastName: Brown
+email emily.brown@company.com
+LastName: Jones
+email d.jones@company.com

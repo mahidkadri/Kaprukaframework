@@ -1,0 +1,38 @@
+import {Page,Locator} from '@playwright/test'
+
+export abstract class practicebase_page
+{
+    readonly page: Page;
+    constructor(page: Page)
+    {
+        this.page= page;
+    }
+    async click(locator : Locator): Promise<void>
+    {
+        await locator.waitFor({state: 'visible'});
+    }   
+    async fill(locator:Locator, value: string) : Promise<void>
+    {
+    await locator.waitFor({state:'visible'});
+    await locator.fill(value);
+    }
+    async select(locator:Locator, value:string) : Promise<void>
+    {
+    await locator.waitFor({state:'visible'});
+    await locator.selectOption(value);
+    }
+    async scrolltoelemet(locator: Locator): Promise<void>
+    {
+        await locator.scrollIntoViewIfNeeded();
+    }
+    async navigate(url:string): Promise<void>
+    {
+    await this.page.goto(url,{waitUntil : 'load'});
+    
+    }
+    
+    
+     abstract isLoaded(): Promise<void>
+
+}    
+

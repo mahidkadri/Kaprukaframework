@@ -1,0 +1,636 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: e2e\currencywithFixtures.spec.ts >> Kapruka Currency Dropdown >> Switch from USD to INR
+- Location: tests\e2e\currencywithFixtures.spec.ts:4:7
+
+# Error details
+
+```
+Error: expect(locator).toBeVisible() failed
+
+Locator: getByRole('combobox', { name: ' Select Company' })
+Expected: visible
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "toBeVisible" with timeout 5000ms
+  - waiting for getByRole('combobox', { name: ' Select Company' })
+
+```
+
+```yaml
+- link "logo area":
+  - /url: https://www.kapruka.com
+  - img "logo area"
+- textbox "SEARCH PRODUCTS.."
+- button "online search":
+  - img "Search"
+- combobox "Select Currency":
+  - option "INR" [selected]
+  - option "USD"
+- combobox "Select language":
+  - option "Lang"
+  - option "සිං"
+  - option "Eng" [selected]
+- link:
+  - /url: /shops/checkout/deliveryCartViewPage.jsp
+  - img
+- link "Check Order Status":
+  - /url: https://www.kapruka.com/contactUs/orderStatus.jsp
+  - img "status"
+- link "Login to Your Account":
+  - /url: https://www.kapruka.com/shops/customerAccounts/accountLogin.jsp
+  - img
+- list:
+  - listitem: All Categories
+  - listitem:
+    - link "Ask Aloka, Kapruka's personal shopping assistant":
+      - /url: https://www.kapruka.com/aloka/?src=menu
+      - text: Ask Aloka NEW
+  - listitem:
+    - link "Same Day Rush delivery":
+      - /url: https://www.kapruka.com/online/samedaydelivery
+      - img "Same Day"
+      - text: Rush delivery
+  - listitem:
+    - link "On Sale":
+      - /url: https://www.kapruka.com/online/promotions
+  - listitem:
+    - link "Events":
+      - /url: https://www.kapruka.com/shops/events_home.jsp
+  - listitem:
+    - link "Brands":
+      - /url: https://www.kapruka.com/online_brands.jsp
+  - listitem:
+    - link "For You":
+      - /url: https://www.kapruka.com/online/combogifts
+- link "Sri Lanka's Largest Online Shop":
+  - /url: https://www.kapruka.com/online/electronics
+  - img "Sri Lanka's Largest Online Shop"
+- link "Cakes Image Cakes":
+  - /url: https://www.kapruka.com/online/cakes
+  - img "Cakes Image"
+  - text: Cakes
+- link "Flowers Image Flowers":
+  - /url: https://www.kapruka.com/online/flowers
+  - img "Flowers Image"
+  - text: Flowers
+- link "Chocolates Image Chocolates":
+  - /url: https://www.kapruka.com/online/chocolates
+  - img "Chocolates Image"
+  - text: Chocolates
+- link "Clothing Image Clothing":
+  - /url: https://www.kapruka.com/online/clothing
+  - img "Clothing Image"
+  - text: Clothing
+- link "Electronics Image Electronics":
+  - /url: https://www.kapruka.com/online/electronics
+  - img "Electronics Image"
+  - text: Electronics
+- link "fashion Image Fashion":
+  - /url: https://www.kapruka.com/online/fashion
+  - img "fashion Image"
+  - text: Fashion
+- link "Food & Restaurants Image Food & Restaurants":
+  - /url: https://www.kapruka.com/shops/specialGifts/food_home_page.jsp
+  - img "Food & Restaurants Image"
+  - text: Food & Restaurants
+- link "Fruit Baskets Image Fruits":
+  - /url: https://www.kapruka.com/online/fruitbaskets
+  - img "Fruit Baskets Image"
+  - text: Fruits
+- link "Soft Toys Image Soft Toys & Kids Toys":
+  - /url: https://www.kapruka.com/online/softtoy
+  - img "Soft Toys Image"
+  - text: Soft Toys & Kids Toys
+- link "Grocery Items Image Grocery & Hampers":
+  - /url: https://www.kapruka.com/online/grocery
+  - img "Grocery Items Image"
+  - text: Grocery & Hampers
+- link "Greeting Cards Image Greeting Cards & Party Supplies":
+  - /url: https://www.kapruka.com/online/greetingcards
+  - img "Greeting Cards Image"
+  - text: Greeting Cards & Party Supplies
+- link "Sports and Bicycles Image Sports and Bicycles":
+  - /url: https://www.kapruka.com/online/sports
+  - img "Sports and Bicycles Image"
+  - text: Sports and Bicycles
+- link "Mother and Baby Image Mother and Baby":
+  - /url: https://www.kapruka.com/online/baby
+  - img "Mother and Baby Image"
+  - text: Mother and Baby
+- link "Jewellery and Watches Image Jewellery and Watches":
+  - /url: https://www.kapruka.com/online/jewellery
+  - img "Jewellery and Watches Image"
+  - text: Jewellery and Watches
+- link "Cosmetics Image Cosmetics & Perfumes":
+  - /url: https://www.kapruka.com/online/cosmetics
+  - img "Cosmetics Image"
+  - text: Cosmetics & Perfumes
+- link "Customgifts Image Customized Gifts":
+  - /url: https://www.kapruka.com/online/customizedGifts
+  - img "Customgifts Image"
+  - text: Customized Gifts
+- link "Health and wellness Image Health and Wellness":
+  - /url: https://www.kapruka.com/online/pharmacy
+  - img "Health and wellness Image"
+  - text: Health and Wellness
+- link "Home & Lifestyle Image Home & Lifestyle":
+  - /url: https://www.kapruka.com/online/home_lifestyle
+  - img "Home & Lifestyle Image"
+  - text: Home & Lifestyle
+- link "Combo and Gift Sets Image Combo and Gift Sets":
+  - /url: https://www.kapruka.com/online/giftset
+  - img "Combo and Gift Sets Image"
+  - text: Combo and Gift Sets
+- link "Books Books & Stationery":
+  - /url: https://www.kapruka.com/online/books
+  - img "Books"
+  - text: Books & Stationery
+- heading "Featured Products" [level=2]
+- link "Browse All Products":
+  - /url: https://www.kapruka.com/shops/deliveryCatalogCompact_wide.jsp
+  - text: Browse All Products
+  - img
+- link "Calvin Klein Ck One Shock Edt Perfume For Women 100ml Buy CALVIN KLEIN Online for partnercentral Calvin Klein Ck One Shock Edt Perfume For Women 100ml US$73.33 ≈ ₹6,944":
+  - /url: https://www.kapruka.com/buyonline/calvin-klein-ck-one-shock-edt-/kid/ef_pc_perf0v5310pod00050
+  - img "Calvin Klein Ck One Shock Edt Perfume For Women 100ml Buy CALVIN KLEIN Online for partnercentral"
+  - text: Calvin Klein Ck One Shock Edt Perfume For Women 100ml US$73.33 ≈ ₹6,944
+- link "Best Seller Purple Petals Birthday Surprise Combo With Loaf Ribbon Cake And Bouquet Buy NA Online for specialGifts Purple Petals Birthday Surprise Combo With Loaf Ribbon Cake And Bouquet US$29.06 ≈ ₹2,751 Sold Out":
+  - /url: https://www.kapruka.com/buyonline/purple-petals-birthday-surpris/kid/combockfl64
+  - text: Best Seller
+  - img "Purple Petals Birthday Surprise Combo With Loaf Ribbon Cake And Bouquet Buy NA Online for specialGifts"
+  - text: Purple Petals Birthday Surprise Combo With Loaf Ribbon Cake And Bouquet US$29.06 ≈ ₹2,751 Sold Out
+- link "Diliea Matching Set Buy Midnightdivas Online for partnercentral Diliea Matching Set US$26.96 ≈ ₹2,553":
+  - /url: https://www.kapruka.com/buyonline/diliea-matching-set/kid/ef_pc_clot0v1767pod00017p
+  - img "Diliea Matching Set Buy Midnightdivas Online for partnercentral"
+  - text: Diliea Matching Set US$26.96 ≈ ₹2,553
+- link "Blush Royale 18 Pink With White-Shaded Roses 4 KitKat Gift Arrangement Online for flowers Blush Royale 18 Pink With White-Shaded Roses 4 KitKat Gift Arrangement US$46.30 ≈ ₹4,384":
+  - /url: https://www.kapruka.com/buyonline/blush-royale-18-pink-with-whit/kid/flowers00t2212
+  - img "Blush Royale 18 Pink With White-Shaded Roses 4 KitKat Gift Arrangement Online for flowers"
+  - text: Blush Royale 18 Pink With White-Shaded Roses 4 KitKat Gift Arrangement US$46.30 ≈ ₹4,384
+- link "Lime And Coconut Scented Tall Tin Candle Buy Candle House Online for partnercentral Lime And Coconut Scented Tall Tin Candle US$3.70 ≈ ₹350":
+  - /url: https://www.kapruka.com/buyonline/lime-and-coconut-scented-tall-/kid/ef_pc_home0v1843p00025
+  - img "Lime And Coconut Scented Tall Tin Candle Buy Candle House Online for partnercentral"
+  - text: Lime And Coconut Scented Tall Tin Candle US$3.70 ≈ ₹350
+- link "Chamathka Nightingale London Blue Topaz Full Set In Sterling Silver Buy Chamathka Jewelry Online for specialGifts Chamathka Nightingale London Blue Topaz Full Set In Sterling Silver US$187.78 ≈ ₹17,782":
+  - /url: https://www.kapruka.com/buyonline/chamathka-nightingale-london-b/kid/jewllerych0170
+  - img "Chamathka Nightingale London Blue Topaz Full Set In Sterling Silver Buy Chamathka Jewelry Online for specialGifts"
+  - text: Chamathka Nightingale London Blue Topaz Full Set In Sterling Silver US$187.78 ≈ ₹17,782
+- link "Ranketha Natural Strawberry 100 G Buy ranketha-eco Online for partnercentral Ranketha Natural Strawberry 100 G US$3.93 ≈ ₹372":
+  - /url: https://www.kapruka.com/buyonline/ranketha-natural-strawberry-10/kid/ef_pc_frui0v5225pod00011
+  - img "Ranketha Natural Strawberry 100 G Buy ranketha-eco Online for partnercentral"
+  - text: Ranketha Natural Strawberry 100 G US$3.93 ≈ ₹372
+- link "GIORDANO COUPLE WATCHES GD 1210 22 Buy Giordano Online for specialGifts GIORDANO COUPLE WATCHES GD 1210 22 US$168.52 ≈ ₹15,958":
+  - /url: https://www.kapruka.com/buyonline/giordano-couple-watches-gd-121/kid/jewelleryw001366
+  - img "GIORDANO COUPLE WATCHES GD 1210 22 Buy Giordano Online for specialGifts"
+  - text: GIORDANO COUPLE WATCHES GD 1210 22 US$168.52 ≈ ₹15,958
+- link "Greentel A10 Pro Tab ( Free with Wireless keyboard,Mouse,Pauch,Tempered glass,OTG and Stylish pen ) Buy GREENTEL Online for specialGifts Greentel A10 Pro Tab ( Free With Wireless keyboard,Mouse,Pauch,Tempered glass,OTG And Stylish Pen ) US$222.19 ≈ ₹21,041":
+  - /url: https://www.kapruka.com/buyonline/greentel-a10-pro-tab-free-with/kid/elec00a6125
+  - img "Greentel A10 Pro Tab ( Free with Wireless keyboard,Mouse,Pauch,Tempered glass,OTG and Stylish pen ) Buy GREENTEL Online for specialGifts"
+  - text: Greentel A10 Pro Tab ( Free With Wireless keyboard,Mouse,Pauch,Tempered glass,OTG And Stylish Pen ) US$222.19 ≈ ₹21,041
+- link "Kevin Linen Cotton Plaid Slim Fit Shirt Buy EKKO Online for partnercentral Kevin Linen Cotton Plaid Slim Fit Shirt US$36.85 ≈ ₹3,489":
+  - /url: https://www.kapruka.com/buyonline/kevin-linen-cotton-plaid-slim-/kid/ef_pc_clot0v2096pod01699fd
+  - img "Kevin Linen Cotton Plaid Slim Fit Shirt Buy EKKO Online for partnercentral"
+  - text: Kevin Linen Cotton Plaid Slim Fit Shirt US$36.85 ≈ ₹3,489
+- link "Double Chocolate Brownie Gift Box Buy skrumptious Online for partnercentral Double Chocolate Brownie Gift Box US$27.59 ≈ ₹2,612":
+  - /url: https://www.kapruka.com/buyonline/double-chocolate-brownie-gift-/kid/ef_pc_choc0v5150pod00011p
+  - img "Double Chocolate Brownie Gift Box Buy skrumptious Online for partnercentral"
+  - text: Double Chocolate Brownie Gift Box US$27.59 ≈ ₹2,612
+- link "Premium Waterproof Car Cover For Peugeot 508 Buy carmatelk Online for partnercentral Premium Waterproof Car Cover For Peugeot 508 US$53.70 ≈ ₹5,085":
+  - /url: https://www.kapruka.com/buyonline/premium-waterproof-car-cover-f/kid/ef_pc_auto0v2214pod00483
+  - img "Premium Waterproof Car Cover For Peugeot 508 Buy carmatelk Online for partnercentral"
+  - text: Premium Waterproof Car Cover For Peugeot 508 US$53.70 ≈ ₹5,085
+- link "Urban Family Pack Fresh and Healthy Vegetables Buy Na Tree Pvt Ltd Online for partnercentral Urban Family Pack Fresh And Healthy Vegetables US$17.59 ≈ ₹1,665":
+  - /url: https://www.kapruka.com/buyonline/urban-family-pack-fresh-and-he/kid/ef_pc_vege0v2056pod00015
+  - img "Urban Family Pack Fresh and Healthy Vegetables Buy Na Tree Pvt Ltd Online for partnercentral"
+  - text: Urban Family Pack Fresh And Healthy Vegetables US$17.59 ≈ ₹1,665
+- link "Monitor Stand Aluminum Buy Living Styles Online for partnercentral Monitor Stand Aluminum US$29.63 ≈ ₹2,805":
+  - /url: https://www.kapruka.com/buyonline/monitor-stand-aluminum/kid/ef_pc_home0v2057pod00141p
+  - img "Monitor Stand Aluminum Buy Living Styles Online for partnercentral"
+  - text: Monitor Stand Aluminum US$29.63 ≈ ₹2,805
+- heading "New Gift Additions" [level=2]
+- link "Browse All Products":
+  - /url: https://www.kapruka.com/online/newadditions
+  - text: Browse All Products
+  - img
+- link "Ccuk Classic Beauty Gift Collection Buy British Cosmetics Online for specialGifts Ccuk Classic Beauty Gift Collection US$34.74 ≈ ₹3,289":
+  - /url: https://www.kapruka.com/buyonline/ccuk-classic-beauty-gift-colle/kid/cosmetics001743
+  - img "Ccuk Classic Beauty Gift Collection Buy British Cosmetics Online for specialGifts"
+  - text: Ccuk Classic Beauty Gift Collection US$34.74 ≈ ₹3,289
+- link "Olive Maroon Artisan Sri Lankan Handmade Cotton Batik Saree Buy ia-batik Online for partnercentral Olive Maroon Artisan Sri Lankan Handmade Cotton Batik Saree US$22.19 ≈ ₹2,101":
+  - /url: https://www.kapruka.com/buyonline/olive-maroon-artisan-sri-lanka/kid/ef_pc_clot0v4625p00104
+  - img "Olive Maroon Artisan Sri Lankan Handmade Cotton Batik Saree Buy ia-batik Online for partnercentral"
+  - text: Olive Maroon Artisan Sri Lankan Handmade Cotton Batik Saree US$22.19 ≈ ₹2,101
+- link "Peace and Prayers White Funeral Cross Wreath Stand Buy natural-affection-by-jayarathna Online for partnercentral Peace And Prayers White Funeral Cross Wreath Stand US$177.78 ≈ ₹16,835":
+  - /url: https://www.kapruka.com/buyonline/peace-and-prayers-white-funera/kid/ef_pc_flow0v5298pod00002p
+  - img
+  - img "Peace and Prayers White Funeral Cross Wreath Stand Buy natural-affection-by-jayarathna Online for partnercentral"
+  - text: Peace And Prayers White Funeral Cross Wreath Stand US$177.78 ≈ ₹16,835
+- link "Extravaganza Hamper Buy NA Online for specialGifts Extravaganza Hamper US$57.76 ≈ ₹5,469":
+  - /url: https://www.kapruka.com/buyonline/extravaganza-hamper/kid/fruits00240
+  - img "Extravaganza Hamper Buy NA Online for specialGifts"
+  - text: Extravaganza Hamper US$57.76 ≈ ₹5,469
+- link "MUSCLETECH Nitrotech Whey Protein 4LB Buy sports-nutrition-hub Online for partnercentral MUSCLETECH Nitrotech Whey Protein 4LB US$118.51 ≈ ₹11,222":
+  - /url: https://www.kapruka.com/buyonline/muscletech-nitrotech-whey-prot/kid/ef_pc_phar0v5012pod00121fdp
+  - img "MUSCLETECH Nitrotech Whey Protein 4LB Buy sports-nutrition-hub Online for partnercentral"
+  - text: MUSCLETECH Nitrotech Whey Protein 4LB US$118.51 ≈ ₹11,222
+- link "Marado Ma 6821 Electric Kettle Buy Social Mart Online for partnercentral Marado Ma 6821 Electric Kettle US$16.41 ≈ ₹1,554":
+  - /url: https://www.kapruka.com/buyonline/marado-ma-6821-electric-kettle/kid/ef_pc_elec0v18pod00194p
+  - img "Marado Ma 6821 Electric Kettle Buy Social Mart Online for partnercentral"
+  - text: Marado Ma 6821 Electric Kettle US$16.41 ≈ ₹1,554
+- link "Elegant Black Clover 4pcs Gold Tone Jewelry Set Buy ia-batik Online for partnercentral Elegant Black Clover 4pcs Gold Tone Jewelry Set US$6.66 ≈ ₹630":
+  - /url: https://www.kapruka.com/buyonline/elegant-black-clover-4pcs-gold/kid/ef_pc_jewe0v4625p00069
+  - img "Elegant Black Clover 4pcs Gold Tone Jewelry Set Buy ia-batik Online for partnercentral"
+  - text: Elegant Black Clover 4pcs Gold Tone Jewelry Set US$6.66 ≈ ₹630
+- link "Double Chocolate Brownie Gift Box Buy skrumptious Online for partnercentral Double Chocolate Brownie Gift Box US$21.30 ≈ ₹2,017":
+  - /url: https://www.kapruka.com/buyonline/double-chocolate-brownie-gift-/kid/ef_pc_choc0v5150pod00013p
+  - img "Double Chocolate Brownie Gift Box Buy skrumptious Online for partnercentral"
+  - text: Double Chocolate Brownie Gift Box US$21.30 ≈ ₹2,017
+- 'link "Best Seller Stitch`s Enchanted Island Kid`s Happy Birthday Ribbon Cake For Girl or Boy Online for cakes Stitch`s Enchanted Island Kid`s Happy Birthday Ribbon Cake For Girl Or Boy US$32.04 ≈ ₹3,034"':
+  - /url: https://www.kapruka.com/buyonline/stitch-s-enchanted-island-kid-/kid/cake00ka001928
+  - text: Best Seller
+  - 'img "Stitch`s Enchanted Island Kid`s Happy Birthday Ribbon Cake For Girl or Boy Online for cakes"'
+  - text: "Stitch`s Enchanted Island Kid`s Happy Birthday Ribbon Cake For Girl Or Boy US$32.04 ≈ ₹3,034"
+- link "Quinn Maxi Skirt Dark Blue Stripe Buy JoeY Clothing Online for partnercentral Quinn Maxi Skirt Dark Blue Stripe US$20.33 ≈ ₹1,925":
+  - /url: https://www.kapruka.com/buyonline/quinn-maxi-skirt-dark-blue-str/kid/ef_pc_clot0v160pod02906fdp
+  - img "Quinn Maxi Skirt Dark Blue Stripe Buy JoeY Clothing Online for partnercentral"
+  - text: Quinn Maxi Skirt Dark Blue Stripe US$20.33 ≈ ₹1,925
+- link "Vision Care Sunglasses Polarsun PL-8001P C6S/G17 Buy Vision Care Online for specialGifts Vision Care Sunglasses Polarsun PL-8001P C6S/G17 US$37.03 ≈ ₹3,506":
+  - /url: https://www.kapruka.com/buyonline/vision-care-sunglasses-polarsu/kid/fashion0010474
+  - img "Vision Care Sunglasses Polarsun PL-8001P C6S/G17 Buy Vision Care Online for specialGifts"
+  - text: Vision Care Sunglasses Polarsun PL-8001P C6S/G17 US$37.03 ≈ ₹3,506
+- link "Cinnamon Lakeside Blueberry Velvet Mousse Cake Online for cakes Cinnamon Lakeside Blueberry Velvet Mousse Cake US$36.32 ≈ ₹3,439":
+  - /url: https://www.kapruka.com/buyonline/cinnamon-lakeside-blueberry-ve/kid/caketa00303
+  - img "Cinnamon Lakeside Blueberry Velvet Mousse Cake Online for cakes"
+  - text: Cinnamon Lakeside Blueberry Velvet Mousse Cake US$36.32 ≈ ₹3,439
+- link "Kelly Felder Voucher Buy Kelly Felder Online for specialGifts Kelly Felder Voucher US$17.24 ≈ ₹1,632":
+  - /url: https://www.kapruka.com/buyonline/kelly-felder-voucher/kid/giftv00z153
+  - img "Kelly Felder Voucher Buy Kelly Felder Online for specialGifts"
+  - text: Kelly Felder Voucher US$17.24 ≈ ₹1,632
+- link "SANFORD JUICE BLENDER- SF-5501FP Buy Browns Online for specialGifts SANFORD JUICE BLENDER- SF-5501FP US$57.74 ≈ ₹5,467":
+  - /url: https://www.kapruka.com/buyonline/sanford-juice-blender-sf-5501fp/kid/elec00a6202
+  - img "SANFORD JUICE BLENDER- SF-5501FP Buy Browns Online for specialGifts"
+  - text: SANFORD JUICE BLENDER- SF-5501FP US$57.74 ≈ ₹5,467
+- heading "Gifts to Sri Lanka - Best Sellers" [level=2]
+- link "Browse All Products":
+  - /url: https://www.kapruka.com/online/bestsellers
+  - text: Browse All Products
+  - img
+- link "Davidoff Cool Water Intense for Men 125ml parfum Buy DAVIDOFF Online for partnercentral 10% off Davidoff Cool Water Intense For Men 125ml Parfum US$94.44 ≈ ₹8,943 US$85.0 ≈ ₹8,049":
+  - /url: https://www.kapruka.com/buyonline/davidoff-cool-water-intense-fo/kid/ef_pc_perf0v2505pod00018
+  - img "Davidoff Cool Water Intense for Men 125ml parfum Buy DAVIDOFF Online for partnercentral"
+  - text: 10% off Davidoff Cool Water Intense For Men 125ml Parfum US$94.44 ≈ ₹8,943 US$85.0 ≈ ₹8,049
+- link "Personalized Illuminated Ring Photo Display Frame Buy NA Online for specialGifts Personalized Illuminated Ring Photo Display Frame US$16.67 ≈ ₹1,578":
+  - /url: https://www.kapruka.com/buyonline/personalized-illuminated-ring-/kid/customgift00103
+  - img "Personalized Illuminated Ring Photo Display Frame Buy NA Online for specialGifts"
+  - text: Personalized Illuminated Ring Photo Display Frame US$16.67 ≈ ₹1,578
+- link "2 Tier Over The Sink Dish Drying Rack Buy Social Mart Online for partnercentral 2 Tier Over The Sink Dish Drying Rack US$22.97 ≈ ₹2,175":
+  - /url: https://www.kapruka.com/buyonline/2-tier-over-the-sink-dish-dryi/kid/ef_pc_home0v18pod00260p
+  - img "2 Tier Over The Sink Dish Drying Rack Buy Social Mart Online for partnercentral"
+  - text: 2 Tier Over The Sink Dish Drying Rack US$22.97 ≈ ₹2,175
+- link "KINDNESS COMESBACK Buy M D Gunasena Online for specialGifts KINDNESS COMESBACK US$0.74 ≈ ₹70":
+  - /url: https://www.kapruka.com/buyonline/kindness-comesback/kid/book002542
+  - img "KINDNESS COMESBACK Buy M D Gunasena Online for specialGifts"
+  - text: KINDNESS COMESBACK US$0.74 ≈ ₹70
+- link "Java I Love You 45 Chocolate Box Buy Java Online for specialGifts Java I Love You 45 Chocolate Box US$37.75 ≈ ₹3,574":
+  - /url: https://www.kapruka.com/buyonline/java-i-love-you-45-chocolate-b/kid/chocolates001931
+  - img "Java I Love You 45 Chocolate Box Buy Java Online for specialGifts"
+  - text: Java I Love You 45 Chocolate Box US$37.75 ≈ ₹3,574
+- link "3 Door 6 Layer Diy Shoe Rack Buy Social Mart Online for partnercentral 3 Door 6 Layer Diy Shoe Rack US$22.59 ≈ ₹2,139":
+  - /url: https://www.kapruka.com/buyonline/3-door-6-layer-diy-shoe-rack/kid/ef_pc_home0v18pod00496p
+  - img "3 Door 6 Layer Diy Shoe Rack Buy Social Mart Online for partnercentral"
+  - text: 3 Door 6 Layer Diy Shoe Rack US$22.59 ≈ ₹2,139
+- link "Naviforce Nf 8054 Sbb Watch Buy NAVIFORCE Online for partnercentral Naviforce Nf 8054 Sbb Watch US$40.55 ≈ ₹3,840":
+  - /url: https://www.kapruka.com/buyonline/naviforce-nf-8054-sbb-watch/kid/ef_pc_jewe0v3844pod00045p
+  - img "Naviforce Nf 8054 Sbb Watch Buy NAVIFORCE Online for partnercentral"
+  - text: Naviforce Nf 8054 Sbb Watch US$40.55 ≈ ₹3,840
+- link "Sinhala Horoscope Reading To Discover Your Kendare And Life Path Buy Purple Star Astrology by Thilangani Herath Online for partnercentral Sinhala Horoscope Reading To Discover Your Kendare And Life Path US$21.81 ≈ ₹2,065":
+  - /url: https://www.kapruka.com/buyservice/sinhala-horoscope-reading-to-d/kid/ef_pc_serv0v3425p00008
+  - img "Sinhala Horoscope Reading To Discover Your Kendare And Life Path Buy Purple Star Astrology by Thilangani Herath Online for partnercentral"
+  - text: Sinhala Horoscope Reading To Discover Your Kendare And Life Path US$21.81 ≈ ₹2,065
+- link "Mickey Mouse White Mug Spoon Gift Set Buy NA Online for specialGifts Mickey Mouse White Mug Spoon Gift Set US$9.26 ≈ ₹876":
+  - /url: https://www.kapruka.com/buyonline/mickey-mouse-white-mug-spoon-g/kid/household001473
+  - img "Mickey Mouse White Mug Spoon Gift Set Buy NA Online for specialGifts"
+  - text: Mickey Mouse White Mug Spoon Gift Set US$9.26 ≈ ₹876
+- link "Caravan Fresh Dip Dip Cake (250g) Buy NA Online for specialGifts Caravan Fresh Dip Dip Cake (250g) US$1.56 ≈ ₹147 Sold Out":
+  - /url: https://www.kapruka.com/buyonline/caravan-fresh-dip-dip-cake-250g/kid/chocolatescf02
+  - img "Caravan Fresh Dip Dip Cake (250g) Buy NA Online for specialGifts"
+  - text: Caravan Fresh Dip Dip Cake (250g) US$1.56 ≈ ₹147 Sold Out
+- link "Calista 4 Pink Chrysanthemum Mixed Gerbera Bouquet Online for flowers Calista 4 Pink Chrysanthemum Mixed Gerbera Bouquet US$17.78 ≈ ₹1,683":
+  - /url: https://www.kapruka.com/buyonline/calista-4-pink-chrysanthemum-m/kid/flowers00t2185
+  - img "Calista 4 Pink Chrysanthemum Mixed Gerbera Bouquet Online for flowers"
+  - text: Calista 4 Pink Chrysanthemum Mixed Gerbera Bouquet US$17.78 ≈ ₹1,683
+- link "Spa Ceylon Sleep - Wellness Trio Buy SPA Ceylon Online for specialGifts Spa Ceylon Sleep - Wellness Trio US$17.04 ≈ ₹1,613":
+  - /url: https://www.kapruka.com/buyonline/spa-ceylon-sleep-wellness-trio/kid/cosmetics001732
+  - img "Spa Ceylon Sleep - Wellness Trio Buy SPA Ceylon Online for specialGifts"
+  - text: Spa Ceylon Sleep - Wellness Trio US$17.04 ≈ ₹1,613
+- link "Sweet Cuddles Chocolate- Mars Teddy Bouquet Buy NA Online for specialGifts Sweet Cuddles Chocolate- Mars Teddy Bouquet US$19.90 ≈ ₹1,884":
+  - /url: https://www.kapruka.com/buyonline/sweet-cuddles-chocolate-mars-t/kid/combochg1993
+  - img "Sweet Cuddles Chocolate- Mars Teddy Bouquet Buy NA Online for specialGifts"
+  - text: Sweet Cuddles Chocolate- Mars Teddy Bouquet US$19.90 ≈ ₹1,884
+- link "Bliss 16 Pink Roses Chrysanthemum Bouquet Online for flowers Bliss 16 Pink Roses Chrysanthemum Bouquet US$34.26 ≈ ₹3,244":
+  - /url: https://www.kapruka.com/buyonline/bliss-16-pink-roses-chrysanthe/kid/flowers00t2095
+  - img "Bliss 16 Pink Roses Chrysanthemum Bouquet Online for flowers"
+  - text: Bliss 16 Pink Roses Chrysanthemum Bouquet US$34.26 ≈ ₹3,244
+- heading "Sri Lanka's Widest Range of Online Delivery, From Everyday Essentials to Special Gifts" [level=1]
+- paragraph:
+  - text: Kapruka is Sri Lanka's largest and most trusted online shopping and delivery destination, publicly listed on the Colombo Stock Exchange and serving customers since 2002. Thousands of partner sellers across the country sell on Kapruka, making it easy to buy and send gifts to Sri Lanka or shop online for fresh groceries, flowers, cakes, chocolates, electronics, and curated gift hampers with same day delivery options. Over 1.2 million Sri Lankan expatriates around the world already use Kapruka to send gifts and essentials home to their loved ones. With secure payments, real-time order tracking, and reliable island-wide delivery, Kapruka is the trusted choice for online shopping in Sri Lanka.
+  - link "Read more about us":
+    - /url: https://www.kapruka.com/contactUs/about.html
+- heading "Popular Categories" [level=2]
+- link "Say it with Flowers ! Flower Shop Flowers":
+  - /url: https://www.kapruka.com/online/flowers
+  - text: Say it with Flowers !
+  - heading "Flower Shop" [level=3]
+  - img "Flowers"
+- link "Pure Bliss in Every Bite ! Chocolates Chocolates":
+  - /url: https://www.kapruka.com/online/chocolates
+  - text: Pure Bliss in Every Bite !
+  - heading "Chocolates" [level=3]
+  - img "Chocolates"
+- link "Beauty Begins Here ! Cosmetics Cosmetics":
+  - /url: https://www.kapruka.com/online/cosmetics
+  - text: Beauty Begins Here !
+  - heading "Cosmetics" [level=3]
+  - img "Cosmetics"
+- link "Good Food, Great Mood ! Food / Restaurant Food":
+  - /url: https://www.kapruka.com/shops/specialGifts/food_home_page.jsp
+  - text: Good Food, Great Mood !
+  - heading "Food / Restaurant" [level=3]
+  - img "Food"
+- link "Sparkle with Every Step ! Jewellery Jewelry":
+  - /url: https://www.kapruka.com/online/jewellery
+  - text: Sparkle with Every Step !
+  - heading "Jewellery" [level=3]
+  - img "Jewelry"
+- link "For the Love of Cake ! Cakes Cakes":
+  - /url: https://www.kapruka.com/online/cakes
+  - text: For the Love of Cake !
+  - heading "Cakes" [level=3]
+  - img "Cakes"
+- heading "Your Suggestions" [level=2]
+- img "Kapruka Online Shopping in Sri Lanka"
+- link "Java Premium Chocolate Assortment 25 Piece Chocolate Box at Kapruka Online Java Premium Chocolate Assor.. US$ 21.61 (₹ 2046)":
+  - /url: https://www.kapruka.com/buyonline/java-premium-chocolate-assortm/kid/chocolates002022
+  - img "Java Premium Chocolate Assortment 25 Piece Chocolate Box at Kapruka Online"
+  - paragraph
+  - text: Java Premium Chocolate Assor..
+  - strong: US$ 21.61 (₹ 2046)
+  - paragraph
+- link "Ensure Life Vanilla Nutritional Supplement 400g at Kapruka Online Ensure Life Vanilla Nutritio.. US$ 21.35 (₹ 2021)":
+  - /url: https://www.kapruka.com/buyonline/ensure-life-vanilla-nutritiona/kid/ef_pc_groc0v3721p00001
+  - img "Ensure Life Vanilla Nutritional Supplement 400g at Kapruka Online"
+  - paragraph
+  - text: Ensure Life Vanilla Nutritio..
+  - strong: US$ 21.35 (₹ 2021)
+  - paragraph
+- link "3pcs Cosmetics Bag Clear Toiletry Bag Transparent Travel Bag For Toiletries at Kapruka Online 3pcs Cosmetics Bag Clear Toi.. US$ 6.63 (₹ 627)":
+  - /url: https://www.kapruka.com/buyonline/3pcs-cosmetics-bag-clear-toile/kid/ef_pc_cosm0v2033p00004
+  - img "3pcs Cosmetics Bag Clear Toiletry Bag Transparent Travel Bag For Toiletries at Kapruka Online"
+  - paragraph
+  - text: 3pcs Cosmetics Bag Clear Toi..
+  - strong: US$ 6.63 (₹ 627)
+  - paragraph
+- link "Satiny Acqua For Natural Hair Growth at Kapruka Online Satiny Acqua For Natural Hai.. US$ 14.45 (₹ 1368)":
+  - /url: https://www.kapruka.com/buyonline/satiny-acqua-for-natural-hair-/kid/ayurvedic00288
+  - img "Satiny Acqua For Natural Hair Growth at Kapruka Online"
+  - paragraph
+  - text: Satiny Acqua For Natural Hai..
+  - strong: US$ 14.45 (₹ 1368)
+  - paragraph
+- link "Arthur 22kt Gold Panchauda With Zercones (AJPH05) at Kapruka Online Arthur 22kt Gold Panchauda W.. US$ 278.98 (₹ 26419)":
+  - /url: https://www.kapruka.com/buyonline/arthur-22kt-gold-panchauda-wit/kid/jewelleryf0323
+  - img "Arthur 22kt Gold Panchauda With Zercones (AJPH05) at Kapruka Online"
+  - paragraph
+  - text: Arthur 22kt Gold Panchauda W..
+  - strong: US$ 278.98 (₹ 26419)
+  - paragraph
+- link "Stainless Steel Insulated Cup 390ml at Kapruka Online Stainless Steel Insulated Cu.. US$ 5.55 (₹ 525)":
+  - /url: https://www.kapruka.com/buyonline/stainless-steel-insulated-cup-/kid/ef_pc_spor0v18pod00057p
+  - img "Stainless Steel Insulated Cup 390ml at Kapruka Online"
+  - paragraph
+  - text: Stainless Steel Insulated Cu..
+  - strong: US$ 5.55 (₹ 525)
+  - paragraph
+- link "Java Premium Chocolate Assortment 25 Piece Chocolate Box at Kapruka Online Java Premium Chocolate Assor.. US$ 21.61 (₹ 2046)":
+  - /url: https://www.kapruka.com/buyonline/java-premium-chocolate-assortm/kid/chocolates002022
+  - img "Java Premium Chocolate Assortment 25 Piece Chocolate Box at Kapruka Online"
+  - paragraph
+  - text: Java Premium Chocolate Assor..
+  - strong: US$ 21.61 (₹ 2046)
+  - paragraph
+- link "Ensure Life Vanilla Nutritional Supplement 400g at Kapruka Online Ensure Life Vanilla Nutritio.. US$ 21.35 (₹ 2021)":
+  - /url: https://www.kapruka.com/buyonline/ensure-life-vanilla-nutritiona/kid/ef_pc_groc0v3721p00001
+  - img "Ensure Life Vanilla Nutritional Supplement 400g at Kapruka Online"
+  - paragraph
+  - text: Ensure Life Vanilla Nutritio..
+  - strong: US$ 21.35 (₹ 2021)
+  - paragraph
+- link "3pcs Cosmetics Bag Clear Toiletry Bag Transparent Travel Bag For Toiletries at Kapruka Online 3pcs Cosmetics Bag Clear Toi.. US$ 6.63 (₹ 627)":
+  - /url: https://www.kapruka.com/buyonline/3pcs-cosmetics-bag-clear-toile/kid/ef_pc_cosm0v2033p00004
+  - img "3pcs Cosmetics Bag Clear Toiletry Bag Transparent Travel Bag For Toiletries at Kapruka Online"
+  - paragraph
+  - text: 3pcs Cosmetics Bag Clear Toi..
+  - strong: US$ 6.63 (₹ 627)
+  - paragraph
+- link "Satiny Acqua For Natural Hair Growth at Kapruka Online Satiny Acqua For Natural Hai.. US$ 14.45 (₹ 1368)":
+  - /url: https://www.kapruka.com/buyonline/satiny-acqua-for-natural-hair-/kid/ayurvedic00288
+  - img "Satiny Acqua For Natural Hair Growth at Kapruka Online"
+  - paragraph
+  - text: Satiny Acqua For Natural Hai..
+  - strong: US$ 14.45 (₹ 1368)
+  - paragraph
+- link "Arthur 22kt Gold Panchauda With Zercones (AJPH05) at Kapruka Online Arthur 22kt Gold Panchauda W.. US$ 278.98 (₹ 26419)":
+  - /url: https://www.kapruka.com/buyonline/arthur-22kt-gold-panchauda-wit/kid/jewelleryf0323
+  - img "Arthur 22kt Gold Panchauda With Zercones (AJPH05) at Kapruka Online"
+  - paragraph
+  - text: Arthur 22kt Gold Panchauda W..
+  - strong: US$ 278.98 (₹ 26419)
+  - paragraph
+- link "Stainless Steel Insulated Cup 390ml at Kapruka Online Stainless Steel Insulated Cu.. US$ 5.55 (₹ 525)":
+  - /url: https://www.kapruka.com/buyonline/stainless-steel-insulated-cup-/kid/ef_pc_spor0v18pod00057p
+  - img "Stainless Steel Insulated Cup 390ml at Kapruka Online"
+  - paragraph
+  - text: Stainless Steel Insulated Cu..
+  - strong: US$ 5.55 (₹ 525)
+  - paragraph
+- link "Java Premium Chocolate Assortment 25 Piece Chocolate Box at Kapruka Online Java Premium Chocolate Assor.. US$ 21.61 (₹ 2046)":
+  - /url: https://www.kapruka.com/buyonline/java-premium-chocolate-assortm/kid/chocolates002022
+  - img "Java Premium Chocolate Assortment 25 Piece Chocolate Box at Kapruka Online"
+  - paragraph
+  - text: Java Premium Chocolate Assor..
+  - strong: US$ 21.61 (₹ 2046)
+  - paragraph
+- link "Ensure Life Vanilla Nutritional Supplement 400g at Kapruka Online Ensure Life Vanilla Nutritio.. US$ 21.35 (₹ 2021)":
+  - /url: https://www.kapruka.com/buyonline/ensure-life-vanilla-nutritiona/kid/ef_pc_groc0v3721p00001
+  - img "Ensure Life Vanilla Nutritional Supplement 400g at Kapruka Online"
+  - paragraph
+  - text: Ensure Life Vanilla Nutritio..
+  - strong: US$ 21.35 (₹ 2021)
+  - paragraph
+- button "Previous": ‹
+- button "Next": ›
+- button
+- button
+- heading "Also At Kapruka" [level=2]
+- link "Reload Mobile Phones":
+  - /url: https://www.kapruka.com/Sri_Lanka/mobile_reloads/index.jsp
+  - img
+  - text: Reload Mobile Phones
+- link "International Gift Delivery":
+  - /url: https://www.kapruka.com/international_gifts/index.jsp
+  - img
+  - text: International Gift Delivery
+- link "Real Estate For Sale in Sri Lanka":
+  - /url: https://www.kapruka.com/realestate
+  - img
+  - text: Real Estate For Sale in Sri Lanka
+- link "Horoscope Reading Horoscope Reading":
+  - /url: https://www.kapruka.com/online/services/price/horoscope_reading
+  - img "Horoscope Reading"
+  - text: Horoscope Reading
+- link "Astrology Service":
+  - /url: https://www.kapruka.com/online/services/price/horoscope_reading
+  - img
+  - text: Astrology Service
+- link "Made in Sri Lanka":
+  - /url: https://www.kapruka.com/online/exports
+  - img
+  - text: Made in Sri Lanka
+- link "SELL WITH KAPRUKA AND GROW YOUR BUSINESS partnercentral.kapruka.com Kapruka Partner Central":
+  - /url: https://partnercentral.kapruka.com/#/auth/login
+  - heading "SELL WITH KAPRUKA AND GROW YOUR BUSINESS" [level=2]
+  - text: partnercentral.kapruka.com
+  - img "Kapruka Partner Central"
+- img
+- text: Faster Delivery Delivery in 24/H
+- img
+- text: 24 Hours Return 100% money-back gurantee
+- img
+- img
+- text: Secure Payment Your Money is Safe
+- link "Support 24/7 Live contact/ Message":
+  - /url: https://www.kapruka.com/contactUs/officeLocations.jsp
+  - img
+  - text: Support 24/7 Live contact/ Message
+- contentinfo:
+  - heading "ORDER ON WHATSAPP" [level=4]
+  - paragraph: Tell us what you need - we'll find it, price it, and deliver it. Open 24/7.
+  - link "Sri Lankan Largest online Shopping Order by WhatsApp":
+    - /url: https://wa.me/94711222002?text=Hello%20Kapruka%2C%20I%20want%20to%20place%20an%20order
+    - img "Sri Lankan Largest online Shopping"
+    - text: Order by WhatsApp
+  - text: "SL: 147 Old Kottawa Road, Nugegoda 10250, Sri Lanka"
+  - paragraph:
+    - text: "24/7 Hotline:"
+    - link "+94117551111":
+      - /url: tel:+94117551111
+  - text: "email:"
+  - link "colombo.office@kapruka.com":
+    - /url: https://www.kapruka.com/contactUs/onlineHelpForm.jsp
+  - link "whatsapp support in kapruka":
+    - /url: https://wa.me/94711222002
+    - img "whatsapp support in kapruka"
+  - text: "Whatsapp Support:"
+  - link "+94711222002":
+    - /url: https://wa.me/94711222002
+  - text: "USA: 4364 Cranwood Parkway, Warrensville Heights,OH,44128, USA (Phone: +1-888-502-5244) email:"
+  - link "lexingtonky.office@kapruka.com":
+    - /url: https://www.kapruka.com/contactUs/onlineHelpForm.jsp
+  - text: "UK: 145-157 St John Street, London EC1V 4PY, United Kingdom (Phone: +44-203-769-0961) email:"
+  - link "london.office@kapruka.com":
+    - /url: https://www.kapruka.com/contactUs/onlineHelpForm.jsp
+  - text: "AUS: 440 Collins St Level 9,#331, Melbourne VIC 3000 (Phone: +61-391-112-322) email:"
+  - link "melbourne.office@kapruka.com":
+    - /url: https://www.kapruka.com/contactUs/onlineHelpForm.jsp
+  - link "Sell With Kapruka":
+    - /url: "https://partnercentral.kapruka.com/ "
+    - img "Sell With Kapruka"
+  - text: Download
+  - link "Kapruka App":
+    - /url: https://www.kapruka.com/contactUs/downloadapp.jsp
+  - link "kapruka online app":
+    - /url: https://apps.apple.com/us/app/kapruka/id1367410203
+    - img "kapruka online app"
+  - link "kapruka online app":
+    - /url: https://play.google.com/store/apps/details?id=com.kapruka.kaprukamobile
+    - img "kapruka online app"
+  - paragraph:
+    - link "Read About Kapruka":
+      - /url: https://www.kapruka.com/contactUs/about.html
+    - text: "|"
+    - link "Reviews":
+      - /url: https://www.kapruka.com/contactUs/kapruka_reviews.jsp
+    - text: "|"
+    - link "Refund & Returns":
+      - /url: https://www.kapruka.com/shop/returns-refunds-and-other-policies-of-kapruka
+    - text: "|"
+    - link "Careers":
+      - /url: https://blog.kapruka.com/kapruka_careers
+    - text: "|"
+    - link "FAQs":
+      - /url: https://www.kapruka.com/shop/faq
+  - paragraph:
+    - link "Lanka Copyright":
+      - /url: https://kapruka.com/sitemap.xml
+    - text: Kapruka.com Online Shopping for
+    - link "Sri Lankans":
+      - /url: https://en.wikipedia.org/wiki/Sri_Lanka
+    - text: around the world.
+  - link "Facebook":
+    - /url: https://www.facebook.com/kaprukafans
+    - img "Facebook"
+  - link "Twitter":
+    - /url: https://twitter.com/kapruka
+    - img "Twitter"
+  - link "Instagram":
+    - /url: https://www.instagram.com/kapruka
+    - img "Instagram"
+  - link "LinkedIn":
+    - /url: https://www.linkedin.com/company/kapruka-com
+    - img "LinkedIn"
+  - link "YouTube":
+    - /url: https://www.youtube.com/@kaprukatube
+    - img "YouTube"
+```
+
+# Test source
+
+```ts
+  1  | import { Page, Locator, expect } from '@playwright/test';
+  2  | import { BasePage_SOLID } from './BasePage_SOLID';
+  3  | 
+  4  | export class CurrencyPage extends BasePage_SOLID {
+  5  |     readonly currencyDropdown: Locator;
+  6  | 
+  7  |     constructor(page: Page) {
+  8  |         super(page);
+  9  |         this.currencyDropdown = page.getByRole('combobox', { name: ' Select Company' });
+  10 |     }
+  11 | 
+  12 |     async goto(): Promise<void> {
+  13 |         await this.navigate('/');
+  14 |     }
+  15 | 
+  16 |     async isLoaded(): Promise<void> {
+> 17 |         await expect(this.currencyDropdown).toBeVisible();
+     |                                             ^ Error: expect(locator).toBeVisible() failed
+  18 |     }
+  19 | 
+  20 |     async selectCurrency(currency: 'INR' | 'USD'): Promise<void> {
+  21 |         await this.currencyDropdown.selectOption({ label: currency });
+  22 |     }
+  23 | 
+  24 |     async verifyCurrency(expected: string): Promise<void> {
+  25 |         await expect(this.currencyDropdown).toHaveValue(expected);
+  26 |     }
+  27 | }
+```
