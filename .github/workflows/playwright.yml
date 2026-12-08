@@ -7,9 +7,11 @@ on:
       - main
     paths:
       - .github/workflows/playwright.yml
-      - tests/e2e/webTable.spec.ts
-      - pages/TablePage.ts
-      - pages/BasePage_SOLID.ts
+      - tests/**
+      - pages/**
+      - fixtures/**
+      - config/**
+      - utils/**
       - playwright.config.ts
       - package.json
       - package-lock.json
@@ -18,15 +20,17 @@ on:
       - main
     paths:
       - .github/workflows/playwright.yml
-      - tests/e2e/webTable.spec.ts
-      - pages/TablePage.ts
-      - pages/BasePage_SOLID.ts
+      - tests/**
+      - pages/**
+      - fixtures/**
+      - config/**
+      - utils/**
       - playwright.config.ts
       - package.json
       - package-lock.json
 
 jobs:
-  webtable:
+  playwright:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -34,6 +38,30 @@ jobs:
         with:
           node-version: 20
           cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npx playwright test --project=chromium
+      - name: Clean previous Allure output
+        run: rm -rf allure-results allure-report
+      - name: Run Playwright tests
+        run: npm run test:chromium
+        env:
+          TEST_EMAIL: ${{ secrets.TEST_EMAIL }}
+          TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
+          BASE_URL: ${{ vars.BASE_URL || 'https://www.kapruka.com' }}
+      - name: Generate Allure report
+        if: always() && hashFiles('allure-results/*') != ''
+        run: npm run allure:generate
+      - name: Upload Allure report and results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-report-${{ github.run_number }}
+          path: |
+            allure-report/
+            allure-results/
+          if-no-files-found: warn
+          retention-days: 14

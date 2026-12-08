@@ -4,6 +4,7 @@ import path from 'path';
 const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
 
 const env = process.env.TEST_ENV || 'qa';
+const allureResultsDir = 'allure-results';
 
 dotenv.config({
     path: path.resolve(__dirname, `config/.env.${env}`),
@@ -24,7 +25,17 @@ export default defineConfig({
 
   reporter: [
     ['html', { outputFolder: `playwright-report/report-${timestamp}` }],
-    ['allure-playwright']
+    [
+      'allure-playwright',
+      {
+        resultsDir: allureResultsDir,
+        environmentInfo: {
+          testEnvironment: env,
+          nodeVersion: process.version,
+          platform: process.platform,
+        },
+      },
+    ],
   ],
 
   use: {
